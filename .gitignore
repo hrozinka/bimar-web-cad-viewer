@@ -1,0 +1,8 @@
+node_modules/
+dist/
+public/workers/
+public/zdroj.zip
+.env
+.env.*
+*.dwg
+*.dxf

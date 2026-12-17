@@ -1,0 +1,11 @@
+# CAD prohlížeč – nastavení platí jen pro tuto složku
+AddType application/wasm .wasm
+AddType application/javascript .js .mjs .cjs
+
+<IfModule mod_headers.c>
+  # Oproti zbytku webu navíc: 'wasm-unsafe-eval' (čtení DWG ve WebAssembly), workery z vlastní
+  # domény a stahování písem výkresů z cdn.jsdelivr.net. Ostatní pravidla jsou stejná nebo přísnější.
+  Header unset Content-Security-Policy
+  Header always unset Content-Security-Policy
+  Header set Content-Security-Policy "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: https://cdn.jsdelivr.net; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+</IfModule>

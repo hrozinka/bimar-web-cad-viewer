@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>CAD prohlížeč DWG a DXF online zdarma · BIMař.cz</title>
+  <meta name="description" content="Otevřete výkres DWG nebo DXF přímo v prohlížeči. Vrstvy, měření, kóty. Výkres se nikam neodesílá.">
+  <link rel="canonical" href="https://bimar.cz/cad-viewer/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="https://bimar.cz/" title="Zpět na BIMař.cz">BIM<span>ař</span></a>
+    <span class="title">CAD prohlížeč</span>
+    <nav>
+      <button id="btn-open" class="primary">Otevřít výkres</button>
+      <button data-tool="dim" title="Kóta (D)" disabled>Kóta</button>
+      <button data-tool="area" title="Plocha (A)" disabled>Plocha</button>
+      <button data-tool="angle" title="Úhel (U)" disabled>Úhel</button>
+      <button id="btn-undo" title="Smazat poslední kótu (Ctrl+Z)" disabled>Zpět</button>
+      <button id="btn-clear" disabled>Smazat kóty</button>
+      <button id="btn-fit" title="Celý výkres (Home)" disabled>Celý výkres</button>
+      <button id="btn-layers" title="Vrstvy (L)" disabled>Vrstvy</button>
+      <button id="btn-png" title="Uložit obrázek pohledu s kótami" disabled>Uložit PNG</button>
+    </nav>
+    <label class="units">Jednotky
+      <select id="units">
+        <option value="auto">podle výkresu</option><option value="4">mm</option><option value="5">cm</option><option value="6">m</option>
+      </select>
+    </label>
+  </header>
+  <main>
+    <aside id="layers" hidden>
+      <h2>Vrstvy</h2>
+      <input id="layer-search" type="search" placeholder="Hledat vrstvu…">
+      <div class="row"><button id="layers-on">Vše zap.</button><button id="layers-off">Vše vyp.</button></div>
+      <ul id="layer-list"></ul>
+    </aside>
+    <div id="stage">
+      <div id="cad"></div>
+      <svg id="overlay" aria-hidden="true"></svg>
+      <button id="btn-finish" class="primary" hidden>Dokončit plochu</button>
+      <div id="welcome">
+        <h1>Prohlížeč výkresů DWG a DXF</h1>
+        <button id="btn-upload" class="primary">⬆ Nahrát soubor DWG</button>
+        <p>nebo sem výkres přetáhněte myší (DWG i DXF)</p>
+        <p class="note">Výkres se zpracuje jen ve vašem prohlížeči. Nikam se neodesílá a nemění se.</p>
+      </div>
+      <div id="busy" hidden><div class="spinner"></div><span id="busy-text">Načítám…</span></div>
+    </div>
+  </main>
+  <footer>
+    <span id="status">Kolečko: přiblížení · tažení prostředním tlačítkem: posun</span>
+    <a href="./o-programu.html">Licence a zdrojový kód</a>
+  </footer>
+  <input id="file" type="file" accept=".dwg,.dxf" hidden>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

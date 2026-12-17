@@ -1,0 +1,34 @@
+{
+  "name": "bimar-web-cad-viewer",
+  "version": "1.0.0",
+  "description": "Browser-based DWG/DXF viewer with layers and measuring. Files never leave your computer.",
+  "scripts": {
+    "predev": "node scripts/copy-workers.mjs",
+    "dev": "vite",
+    "prebuild": "node scripts/copy-workers.mjs && python scripts/pack-source.py",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "Michal Kochtík (https://github.com/hrozinka)",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "dependencies": {
+    "@mlightcad/cad-simple-viewer": "^1.8.8",
+    "@mlightcad/data-model": "^1.16.21",
+    "@mlightcad/libredwg-converter": "^3.16.21",
+    "@mlightcad/libredwg-web": "^0.9.11",
+    "@mlightcad/mtext-parser": "^1.5.8",
+    "@mlightcad/mtext-renderer": "^0.13.17",
+    "@mlightcad/three-renderer": "^1.8.8",
+    "lodash-es": "^4.18.1",
+    "three": "^0.186.1"
+  },
+  "devDependencies": {
+    "vite": "^8.4.3"
+  },
+  "private": true,
+  "overrides": {
+    "lodash-es": "^4.18.1"
+  }
+}

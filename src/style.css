@@ -1,0 +1,52 @@
+:root { --accent: #EE7F22; --bg: #15171a; --panel: #1f2226; --text: #e8eaed; --muted: #9aa1aa; --line: #343941; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 14px/1.4 "Segoe UI", system-ui, sans-serif; overflow: hidden; }
+header { display: flex; align-items: center; gap: 10px; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.brand { color: var(--text); text-decoration: none; font-weight: 800; font-size: 20px; }
+.brand span { color: var(--accent); }
+.title { color: var(--muted); margin-right: 8px; }
+nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+button, select, input { font: inherit; color: var(--text); background: #2a2e34; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { border-color: var(--accent); }
+button:disabled { opacity: .4; cursor: default; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.active { background: #4a3524; border-color: var(--accent); }
+.units { color: var(--muted); display: flex; gap: 6px; align-items: center; }
+main { flex: 1; display: flex; min-height: 0; }
+aside { width: 260px; background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 8px; gap: 6px; }
+aside[hidden] { display: none; }
+aside h2 { margin: 0; font-size: 13px; color: var(--muted); }
+.row { display: flex; gap: 6px; } .row button { flex: 1; }
+#layer-list { list-style: none; margin: 0; padding: 0; overflow: auto; flex: 1; }
+#layer-list li label { display: flex; gap: 8px; align-items: center; padding: 3px 2px; cursor: pointer; }
+.swatch { width: 12px; height: 12px; border: 1px solid #777; flex: none; }
+#stage { position: relative; flex: 1; min-width: 0; }
+#cad { position: absolute; inset: 0; }
+#overlay { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; overflow: hidden; }
+#welcome { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; z-index: 30; background: var(--bg); }
+#welcome h1 { color: var(--accent); margin: 0 0 8px; }
+#welcome .note { color: var(--muted); }
+#welcome.drag { outline: 3px dashed var(--accent); outline-offset: -12px; }
+#busy { position: absolute; inset: 0; z-index: 40; display: flex; gap: 12px; align-items: center; justify-content: center; background: rgba(15,16,18,.75); }
+#busy[hidden], #welcome[hidden] { display: none; }
+.spinner { width: 22px; height: 22px; border: 3px solid #555; border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+footer { display: flex; justify-content: space-between; gap: 12px; padding: 4px 12px; background: var(--panel); border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+footer a { color: var(--muted); }
+/* kóty: velký kontrastní text, při přiblížení se nezmenšuje */
+.dim line, .dim polyline, .dim polygon { stroke: var(--accent); stroke-width: 2; fill: none; }
+.dim .arrow { fill: var(--accent); stroke: none; }
+.dim .area { fill: rgba(238,127,34,.18); }
+.dim .label rect { fill: #fff; stroke: var(--accent); stroke-width: 1.5; }
+.dim .label text { fill: #111; font: 700 16px "Segoe UI", system-ui, sans-serif; }
+.dim.preview { opacity: .85; }
+.dim.preview line { stroke-dasharray: 6 4; }
+@media (max-width: 700px) { .title, .units { display: none; } aside { position: absolute; z-index: 50; top: 0; bottom: 0; } main { position: relative; } button { padding: 6px 8px; } }
+/* prvky jádra, které tato stránka nahrazuje vlastním českým ovládáním */
+.ml-cli-container, .ml-viewcube-compass, .ml-floating-input { display: none !important; }
+#btn-finish { position: absolute; z-index: 35; left: 50%; bottom: 18px; transform: translateX(-50%); }
+#btn-finish[hidden] { display: none; }
+#btn-upload { font-size: 22px; padding: 18px 40px; border-radius: 12px; margin: 22px 0 6px; box-shadow: 0 6px 24px rgba(238,127,34,.35); }
+#btn-upload:hover { filter: brightness(1.08); }
